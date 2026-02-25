@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RsvpStatus {
+  YES
+  NO
+}
+
+model Settings {
+  id           String   @id @default("singleton")
+  coupleName   String
+  phrase       String
+  eventDate    String
+  eventTime    String
+  addressLine  String
+  cityStateZip String
+  themeColor   String   @default("olive")
+
+  heroPhotoUrl String?
+  galleryUrls  String[]
+
+  mapUrl       String?
+  rsvpEnabled  Boolean  @default(true)
+
+  // PIX padrão (usado nos presentes quando o presente não tiver pix específico)
+  pixKey       String?
+  pixCopyPaste String?  @db.Text
+
+  updatedAt    DateTime @updatedAt
+}
+
+model Rsvp {
+  id          String     @id @default(cuid())
+  name        String
+  phone       String
+  guestsCount Int        @default(0)
+  status      RsvpStatus
+  message     String?    @db.Text
+  createdAt   DateTime   @default(now())
+
+  @@index([createdAt])
+  @@unique([phone])
+}
+
+enum GiftCategory {
+  HOME
+  KITCHEN
+  HONEYMOON
+  TRAVEL
+  OTHER
+}
+
+model Gift {
+  id               String       @id @default(cuid())
+  title            String
+  category         GiftCategory @default(OTHER)
+  description      String?      @db.Text
+
+  // imagem obrigatória no admin
+  imageUrl         String
+
+  priceCents       Int
+  active           Boolean      @default(true)
+  sortOrder        Int          @default(0)
+
+  // Se vazio, cai no PIX do Settings
+  pixKey           String?
+  pixCopyPaste     String?      @db.Text
+  link             String?
+
+  reservedByName   String?
+  reservedByPhone  String?
+  reservedAt       DateTime?
+  reserveExpiresAt DateTime?
+
+  createdAt        DateTime     @default(now())
+
+  @@index([active, sortOrder])
+  @@index([reserveExpiresAt])
+}

@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+
+body {
+  @apply bg-white text-olive-950;
+  background:
+    radial-gradient(1200px 600px at 20% 0%, rgba(207,214,191,0.55) 0%, rgba(255,255,255,0.0) 60%),
+    radial-gradient(900px 500px at 90% 10%, rgba(231,234,223,0.8) 0%, rgba(255,255,255,0.0) 55%),
+    linear-gradient(to bottom, #ffffff, #ffffff);
+}
+
+::selection { background: rgba(123,143,85,0.22); }
+
+/* Modern luxury helpers */
+.h-serif { font-family: var(--font-serif); letter-spacing: -0.01em; }
+.h-kicker { letter-spacing: 0.32em; }
